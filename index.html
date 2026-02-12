@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Maot 💖</title>
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-image: url("bg.jpg");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    overflow: hidden;
+}
+
+/* 🎀 FULL SCREEN */
+#ribbonScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff4d6d, #ff85a2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    cursor: pointer;
+    transition: opacity 1s ease;
+}
+
+/* 🎁 GIFT BOX */
+.ribbonBox {
+    position: relative;
+    width: 85%;
+    max-width: 650px;
+    height: 350px;
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.ribbonBox h1 {
+    font-size: clamp(32px, 6vw, 60px);
+    color: #d63384;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+    z-index: 1;
+}
+
+.ribbonVertical,
+.ribbonHorizontal {
+    position: absolute;
+    background: #ff4d6d;
+    z-index: 3;
+    transition: transform 1s ease;
+}
+
+.ribbonVertical {
+    width: 80px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ribbonHorizontal {
+    height: 80px;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.bow {
+    position: absolute;
+    width: 120px;
+    height: 80px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 25px;
+    animation: sparkle 1s ease forwards;
+}
+
+@keyframes sparkle {
+    0% { opacity: 1; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(1.8) translateY(-50px); }
+}
+
+.open .ribbonVertical {
+    transform: translateX(-50%) translateY(-150%);
+}
+
+.open .ribbonHorizontal {
+    transform: translateY(-50%) translateX(-150%);
+}
+
+.open .bow {
+    transform: translate(-50%, -200%);
+    opacity: 0;
+}
+
+.open h1 {
+    opacity: 1;
+}
+
+/* 💌 MAIN CONTENT */
+#content {
+    display: none;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: clamp(20px, 8vw, 40px);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1.2s ease-in-out;
+    max-width: 90vw;
+}
+
+h2 {
+    font-size: clamp(18px, 5vw, 28px);
+    color: #d63384;
+    margin-bottom: 30px;
+}
+
+button {
+    font-size: clamp(16px, 4vw, 20px);
+    border-radius: 50px;
+    padding: clamp(10px, 3vw, 15px) clamp(20px, 5vw, 35px);
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+#yesButton {
+    background: linear-gradient(45deg, #ff4d6d, #ff758f);
+    color: white;
+}
+
+#noButton {
+    background: linear-gradient(45deg, #6c757d, #adb5bd);
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="ribbonScreen">
+    <div class="ribbonBox" id="giftBox">
+        <div class="ribbonVertical"></div>
+        <div class="ribbonHorizontal"></div>
+        <div class="bow"></div>
+        <h1>Happy Valentine's 💖</h1>
+    </div>
+</div>
+
+<div id="content">
+    <h2 id="question">Puwede ba kita i-date Maot? 💕</h2>
+    <button id="yesButton">YES 💖</button>
+    <button id="noButton">NO 🫠</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="sound/songg.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+music.volume = 0.3;
+
+const ribbonScreen = document.getElementById("ribbonScreen");
+const giftBox = document.getElementById("giftBox");
+const content = document.getElementById("content");
+
+/* 🎀 OPEN GIFT */
+ribbonScreen.addEventListener("click", function() {
+
+    giftBox.classList.add("open");
+
+    for (let i = 0; i < 15; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.innerHTML = "✨";
+        sparkle.style.left = Math.random() * 100 + "%";
+        sparkle.style.top = Math.random() * 100 + "%";
+        giftBox.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+
+    setTimeout(() => {
+        ribbonScreen.style.opacity = "0";
+        setTimeout(() => {
+            ribbonScreen.style.display = "none";
+            content.style.display = "block";
+            music.play().catch(()=>{});
+        }, 1000);
+    }, 1500);
+});
+
+/* ❌ NO BUTTON */
+const noMessages = [
+    "Wehhhh? 😡",
+    "Talaga ba? 🤔",
+    "Pano kung ayaw ko? 😆",
+    "Wala 'di talaga puwede humindi 😎",
+    "Yes or Yes? 💖"
+];
+
+let noClickCount = 0;
+
+const contentDiv = document.getElementById('content');
+const question = document.getElementById('question');
+const noButton = document.getElementById('noButton');
+
+noButton.addEventListener('click', function() {
+    const contentRect = contentDiv.getBoundingClientRect();
+    const buttonWidth = this.offsetWidth;
+    const buttonHeight = this.offsetHeight;
+
+    if (noClickCount < noMessages.length) {
+        // Move NO button near content (±50px)
+        let randomX = contentRect.left + (Math.random() * 100 - 50);
+        let randomY = contentRect.top + (Math.random() * 100 - 50);
+        randomX = Math.max(0, Math.min(randomX, window.innerWidth - buttonWidth));
+        randomY = Math.max(0, Math.min(randomY, window.innerHeight - buttonHeight));
+
+        this.style.position = "absolute";
+        this.style.left = randomX + "px";
+        this.style.top = randomY + "px";
+
+        // Small rotation for fun
+        const randomRotate = Math.random() * 20 - 10;
+        this.style.transform = "rotate(" + randomRotate + "deg)";
+
+        // Update the question text
+        question.innerText = noMessages[noClickCount];
+
+        noClickCount++;
+    } else {
+        // Last NO click: break button
+        question.innerText = "Wala na sinira mo na! 😒";
+        this.style.transform = "rotate(0deg)";
+        this.style.background = "#ddd";
+        this.style.color = "#666";
+        this.style.cursor = "not-allowed";
+        this.disabled = true;
+    }
+});
+
+/* 💖 YES BUTTON */
+document.getElementById("yesButton").addEventListener("click", function() {
+
+    question.innerText =
+    "Sorry late tayo makakapag celeb ng Valentines, pero wala ka na choice boiii date tayo 😘";
+
+    this.style.display = "none";
+    noButton.style.display = "none";
+
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+    }
+});
+</script>
+
+</body>
+</html>
